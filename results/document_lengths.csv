@@ -1,0 +1,6 @@
+"","Mean","Median","Q1","Q3","Min","Max"
+"Reviews, all entries, pre-preprocessing",17.55,2,1,25,1,314
+"Reviews, retained, pre-preprocessing",32.49,24,12,42,1,314
+"Reviews, after preprocessing",11.48,10,6,15,1,63
+"Interviews, pre-preprocessing",3751.2,3112,2689,4097.5,1083,10354
+"Interviews, after preprocessing",982.2,840,725.5,1069.5,326,2367
