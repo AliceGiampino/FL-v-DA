@@ -62,8 +62,3 @@ R (>= 4.3) with `EFLDA` (link in the paper), `rstan`, `NMF`, `topicmodels`, `sla
 
 All seeds are set in `R/00_setup.R`: 525 for the folds and the 80/20 split, 42 for every Gibbs sampler and Stan fit, 1-3 for the random halves of the test reviews, 20261130 for the permutation benchmark; BERTopic uses seeds 1-5.
 
-## Notes
-
-* Test perplexity is computed by document completion: for the interviews, on the held-out tokens of each fold with the training estimates; for the unseen test reviews, theta is estimated on a random half of each review (phi fixed) and the likelihood is computed on the other half. The 15 test reviews with fewer than two tokens cannot be split and are skipped. For NMF and CTM the halves are drawn with the same rule but are not token by token the same as for LDA/FLDA.
-* Some generic normalization rules of `01` also produce a few artefacts in the interview vocabulary (`potenzialire`, `carire`, `sire`); they are kept because all results were obtained with them.
-* `13_subtopics_interviews.R` labels each sub-topic with the two topics closest to the posterior mixture component; a first version of the code used the ranks of S1 and S2 instead, and the table in the paper has been corrected accordingly.
