@@ -19,6 +19,7 @@ library(textstem)
 library(stringr)
 library(hunspell)
 
+recensioni <- read.csv2("C:/Users/giamp/Downloads/cv_recensioni/recensioni.csv", sep=",")
 recensioni <- read.csv2(file.path(raw_dir, "recensioni.csv"), sep = ",")
 recensioni$ID <- seq_len(nrow(recensioni))   # row number of the csv, used as document id
 
@@ -67,6 +68,11 @@ recensioni <- subset(recensioni, processed_text != "")
 n_tok <- function(x) sum(lengths(regmatches(x, gregexpr("\\S+", x))))
 tokens_before_filter <- n_tok(recensioni$processed_text)
 
+count_tokens <- function(x) sum(vapply(strsplit(trimws(x), "\\s+"),
+                                       function(w) sum(w != ""), integer(1)))
+n_before <- count_tokens(recensioni$processed_text)
+
+
 if (requireNamespace("hunspell", quietly = TRUE)) {
   recensioni$processed_text <- sapply(recensioni$processed_text, function(x) {
     tokens <- unlist(strsplit(x, "\\s+"))
@@ -108,6 +114,9 @@ recensioni$processed_text <- sapply(recensioni$processed_text, function(x) {
 })
 
 tokens_after_filter <- n_tok(recensioni$processed_text)
+n_after <- count_tokens(recensioni$processed_text)
+cat("Dictionary filter: removed", n_before - n_after, "of", n_before, "tokens",
+    sprintf("(%.1f%%)\n", 100 * (n_before - n_after) / n_before))
 write.csv(data.frame(tokens_before = tokens_before_filter, tokens_after = tokens_after_filter,
                      removed = tokens_before_filter - tokens_after_filter,
                      share_removed = round(1 - tokens_after_filter / tokens_before_filter, 4)),

@@ -738,6 +738,9 @@ normalize_it <- function(text) {
 
   # problema (problemi)
   text <- gsub("\\bproblemi\\b", "problema", text)
+  
+  # artefacts of the generic "-ita" -> "-ire" rule
+  text <- gsub("\\bpotenzialire\\b", "potenzialita", text)
 
   # quale (quali)
   text <- gsub("\\bquali\\b", "quale", text)
