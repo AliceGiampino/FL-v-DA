@@ -6,7 +6,6 @@
 ##  - assessment of within-chain label switching
 ##  - split-R-hat, bulk and tail ESS (Vehtari et al. 2021) for phi, theta
 ##    and log-likelihood
-##  - trace plots of randomly selected parameters (fixed seed)
 ##  Package: posterior (install.packages("posterior")). Runs in a few minutes.
 ## =====================================================================
 
@@ -109,17 +108,6 @@ for (cname in names(corpora)) {
   all_summ[[cname]] <- cbind(corpus = cname, rbind(
     summ(d_phi, "phi (all)"), summ(d_phi[top10, ], "phi (top-10 words)"),
     summ(d_th, "theta"), summ(d_ll, sprintf("log-lik (every %d draws)", thin_ll))))
-
-  ## trace plot
-  set.seed(42)
-  pick <- list(phi = sample(top10, n_trace / 2), theta = sample(K * D, n_trace / 2))
-  pdf(file.path(out_dir, sprintf("trace_%s.pdf", cname)), width = 10, height = 6)
-  par(mfrow = c(2, 4), mar = c(3, 3, 2, 1), mgp = c(1.8, 0.6, 0))
-  for (j in pick$phi)   plot(flat(phi)[, j],   type = "l", lwd = .4, xlab = "iteration", ylab = "", main = phi_names[j], cex.main = .8)
-  for (j in pick$theta) plot(flat(theta)[, j], type = "l", lwd = .4, xlab = "iteration", ylab = "", main = th_names[j], cex.main = .8)
-  plot(idx_ll, ll, type = "l", xlab = "iteration", ylab = "", main = "log-likelihood", cex.main = .8)
-  dev.off()
-  rm(fit, phi, theta); gc()
 }
 
 summ_tab <- do.call(rbind, all_summ); sw_tab <- do.call(rbind, all_sw)

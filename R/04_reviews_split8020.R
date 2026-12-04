@@ -4,8 +4,7 @@
 ##
 ## Split: make_split() in R/00_setup.R.
 ## Training perplexity: EFLDA::perplexity() on the training reviews.
-## Test perplexity: EFLDA::perplexity() with newdata = the test reviews (test reviews
-## with no tokens left after preprocessing are removed, otherwise the package stops).
+## Test perplexity: EFLDA::perplexity() with newdata = the test reviews 
 ## FLDA takes its hyperparameters from a Stan fit of the flexible Dirichlet distribution
 ## to the posterior mean topic proportions of FLDA-pre (stan/FDReg_NoCov.stan).
 ## Tasks whose output file exists are not refitted (an interrupted run can be resumed).

@@ -38,6 +38,8 @@ for (cname in names(corpora)) {
   load(file.path(data_dir, cc$dtm_file))
   Y <- if (cc$codes) dtm_interviste$dtm else dtm_recensioni$dtm
   th <- fit$theta_post; ph <- fit$phi_post           # D x K x S, V x K x S
+  # local alignment for the selected review, for visualization only
+  if (cname == "recensioni") {th <- align_local_theta(theta = th, doc = 70, topics = c(1, 2),threshold = 0.25)}
   D <- dim(th)[1]; K <- dim(th)[2]; S <- dim(th)[3]
 
   docs <- if (cc$codes) match(cc$docs, rownames(Y)) else cc$docs

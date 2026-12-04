@@ -23,7 +23,7 @@ K_seq    <- 3:15
 niter    <- 10000           # Gibbs iterations; the first half is burn-in
 warmup   <- 0.5
 n_folds  <- 4
-n_cores  <- 3               # parallel workers (FLDA fits with large K need several GB each)
+n_cores  <- 8               # parallel workers (FLDA fits with large K need several GB each)
 
 ## labels used in tables and figures
 model_labels <- c(flda_init = "FLDA-pre", flda = "FLDA", flda_par = "FLDA-par",

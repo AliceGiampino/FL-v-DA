@@ -2,8 +2,7 @@
 ## 03_interviews_cv4.R - LDA, FLDA-pre, FLDA, FLDA-par on the interviews,
 ## 4-fold cross-validation over tokens, K = 3,...,15
 ##
-## "Test" (EFLDA::perplexity with newdata) re-estimates the model on the test
-## tokens and is kept only as a check: it is not an out-of-sample measure.
+## "Test" (EFLDA::perplexity with newdata) 
 ## The Bayesian FLDA takes its hyperparameters from a Stan fit of the FD distribution
 ## to the FLDA-pre proportions (stan/FDReg_NoCov.stan).
 ## Output: fits/res_cv4_fold<f>_K<K>_interviste.RData,
@@ -169,10 +168,6 @@ run_one <- function(f, K){
   perp_flda <- EFLDA::perplexity(flda)
   perp_flda_par <- EFLDA::perplexity(flda_par)
   perp_lda <- EFLDA::perplexity(lda)
-  perp_flda_init_test <- perplexity_test(flda_init, dtm_test)
-  perp_flda_test <- perplexity_test(flda, dtm_test)
-  perp_flda_par_test <- perplexity_test(flda_par, dtm_test)
-  perp_lda_test <- perplexity_test(lda, dtm_test)
   
   # Test perplexity
   perp_flda_init_test <- EFLDA::perplexity(flda_init, newdata = dtm_test)
@@ -228,7 +223,7 @@ clusterEvalQ(cl, {
   NULL
 })
 clusterExport(cl, c("folds", "niter", "warmup", "niter_stan", "nchains", "stan_file", "SEED_MCMC",
-                    "out_dir", "perplexity_test", "run_one"))
+                    "out_dir", "run_one"))
 
 # Larger K values first: these tasks take longer, allowing for better load balancing
 tasks <- expand.grid(K = rev(K_seq), fold = 1:n_folds)

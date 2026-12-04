@@ -1231,11 +1231,4 @@ stopifnot(all(Reduce(`+`, lapply(folds, `[[`, "test")) == dtm))
 
 dtm_interviste <- list(dtm = dtm, folds = folds)
 
-## check against the released DTM before overwriting it
-if (file.exists(file.path(data_dir, "dtm_interviste.RData"))) {
-  e <- new.env(); load(file.path(data_dir, "dtm_interviste.RData"), envir = e)
-  old <- e$dtm_interviste$dtm
-  cat("Same vocabulary:", identical(sort(colnames(old)), sort(colnames(dtm))),
-      "| tokens:", sum(dtm), "vs", sum(old), "\n")
-}
 save(dtm_interviste, file = file.path(data_dir, "dtm_interviste.RData"))

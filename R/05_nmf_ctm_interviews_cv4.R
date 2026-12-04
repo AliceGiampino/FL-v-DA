@@ -8,8 +8,8 @@
 ## NMF (KL divergence, "brunet"; best of 10 random starts): phi_k = W[,k]/sum(W[,k]),
 ##   theta_d proportional to H[k,d]*sum(W[,k]) (the scale is moved from W to H before
 ##   normalizing); 1e-8 is added to phi for words absent from the training tokens.
-##   Fold-in by EM on the mixture weights (the KL update of H with W fixed).
-##   This is a reconstruction measure, not a predictive likelihood.
+##   Fold-in by fix one parameter and obtain the other on the mixture weights 
+##   (the KL update of H with W fixed).
 ## CTM (topicmodels::CTM, variational EM, at most 200 EM iterations);
 ##   fold-in with topicmodels::posterior(newdata).
 ## Tasks whose output file exists are skipped: re-running completes missing tasks.
