@@ -18,8 +18,8 @@ data/
   dict_it_en.csv           translation aligned with the review vocabulary (similarity matrix)
   interview_structure.md   interview guide
 R/                         scripts, to be run in numerical order from the repository root
-python/BERTopic_VdA.ipynb  BERTopic protocol (Google Colab)
-       diagnostic_protocol_steps_2_3_6 (Google Colab, step 2,3,6 of Cross-corpus diagnostic protocol)
+python/BERTopic_VdA.ipynb  BERTopic protocol 
+       diagnostic_protocol_steps_2_3_6 (step 2,3,6 of Cross-corpus diagnostic protocol)
 stan/FDReg_NoCov.stan      FD regression used to initialize the Bayesian FLDA
 results/                   CSV outputs reported in the paper and in the SM
 figures/                   figures produced by the scripts
@@ -33,7 +33,7 @@ figures/                   figures produced by the scripts
 Scripts `01`, `02` and the BERTopic notebook need the raw files and are released to document every transformation applied to the texts. Running `01` on the transcripts reproduces the released interview DTM (same 497 terms; 14,736 against 14,733 tokens).
 
 | Script                                                | Content                                                                                            |
-|:------------------------------------------------------|:---------------------------------------------------------------------------------------------------|
+|:-------------------------|:---------------------------------------------|
 | `00_setup.R`                                          | paths, seeds, settings                                                                             |
 | `01_preprocessing_interviews.R`                       | normalization of the Italian transcripts (full replacement dictionary), DTM, 4 folds over tokens   |
 | `02_preprocessing_reviews.R`                          | English reviews: stopwords, lemmatization, dictionary filter (with token counts), DTM, 80/20 split |
