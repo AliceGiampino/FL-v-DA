@@ -19,7 +19,6 @@ library(textstem)
 library(stringr)
 library(hunspell)
 
-recensioni <- read.csv2("C:/Users/giamp/Downloads/cv_recensioni/recensioni.csv", sep=",")
 recensioni <- read.csv2(file.path(raw_dir, "recensioni.csv"), sep = ",")
 recensioni$ID <- seq_len(nrow(recensioni))   # row number of the csv, used as document id
 
