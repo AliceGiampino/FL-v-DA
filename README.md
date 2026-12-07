@@ -32,26 +32,24 @@ figures/                   figures produced by the scripts
 
 Scripts `01`, `02` and the BERTopic notebook need the raw files and are released to document every transformation applied to the texts. Running `01` on the transcripts reproduces the released interview DTM (same 497 terms; 14,736 against 14,733 tokens).
 
-## Scripts and where their results appear
-
-| Script                                                | Content                                                                                            | Paper / SM         |
-|-------------------------------------------------------|----------------------------------------------------------------------------------------------------|--------------------|
-| `00_setup.R`                                          | paths, seeds, settings                                                                             |                    |
-| `01_preprocessing_interviews.R`                       | normalization of the Italian transcripts (full replacement dictionary), DTM, 4 folds over tokens   | Sec. 4.2           |
-| `02_preprocessing_reviews.R`                          | English reviews: stopwords, lemmatization, dictionary filter (with token counts), DTM, 80/20 split | Sec. 4.3           |
-| `03_interviews_cv4.R`                                 | LDA, FLDA-pre, FLDA, FLDA-par, 4-fold CV, K = 3,...,15                                             | Fig. 3, SM C       |
-| `04_reviews_split8020.R`                              | same models, 80/20 split, document completion                                                      | Fig. 6, SM D       |
-| `05_nmf_ctm_interviews_cv4.R`                         | NMF and CTM on the same folds                                                                      | Fig. 3, SM A, C    |
-| `06_nmf_ctm_reviews_split8020.R`                      | NMF and CTM on the same split; CTM convergence                                                     | Fig. 6, SM A, D    |
-| `07_perplexity_summary.R`                             | tables, selection rule, paired differences, figures                                                | Sec. 4.2-4.3       |
-| `08_coherence_interviews.R`, `09_coherence_reviews.R` | model-level UMass coherence for every model and K                                                  | SM C, D            |
-| `10_final_fits.R`                                     | selected solutions on the full corpora (seed 42)                                                   | Sec. 4.2-4.3       |
-| `11_wordclouds.R`                                     | word clouds                                                                                        | Fig. 4, 7          |
-| `12_topic_tables_similarity.R`                        | document lengths, topic tables (phi, FREX, prevalence), similarity matrix                          | Tab. 1-3, SM D, E  |
-| `13_subtopics_interviews.R`                           | sub-topics of the interviews                                                                       | Tab. of sub-topics |
-| `14_reviews_facilities_nesting.R`                     | facilities, covariates, ICC, stability to facilities                                               | SM D               |
-| `15_mcmc_diagnostics.R`, `16_trace_plots.R`           | split-R-hat, ESS, label switching, trace plots                                                     | SM F               |
-| `17_vocabulary_overlap.R`                             | overlap of the two vocabularies                                                                    | SM E               |
+| Script                                                | Content                                                                                            |
+|:------------------------------------------------------|:---------------------------------------------------------------------------------------------------|
+| `00_setup.R`                                          | paths, seeds, settings                                                                             |
+| `01_preprocessing_interviews.R`                       | normalization of the Italian transcripts (full replacement dictionary), DTM, 4 folds over tokens   |
+| `02_preprocessing_reviews.R`                          | English reviews: stopwords, lemmatization, dictionary filter (with token counts), DTM, 80/20 split |
+| `03_interviews_cv4.R`                                 | LDA, FLDA-pre, FLDA, FLDA-par, 4-fold CV, K = 3, ..., 15                                           |
+| `04_reviews_split8020.R`                              | same models, 80/20 split, document completion                                                      |
+| `05_nmf_ctm_interviews_cv4.R`                         | NMF and CTM on the same folds                                                                      |
+| `06_nmf_ctm_reviews_split8020.R`                      | NMF and CTM on the same split; CTM convergence                                                     |
+| `07_perplexity_summary.R`                             | tables, selection rule, paired differences, figures                                                |
+| `08_coherence_interviews.R`, `09_coherence_reviews.R` | model-level UMass coherence for every model and K                                                  |
+| `10_final_fits.R`                                     | selected solutions on the full corpora (seed 42)                                                   |
+| `11_wordclouds.R`                                     | word clouds                                                                                        |
+| `12_topic_tables_similarity.R`                        | document lengths, topic tables (phi, FREX, prevalence), similarity matrix                          |
+| `13_subtopics_interviews.R`                           | sub-topics of the interviews                                                                       |
+| `14_reviews_facilities_nesting.R`                     | facilities, covariates, ICC, stability to facilities                                               |
+| `15_mcmc_diagnostics.R`, `16_trace_plots.R`           | split-R-hat, ESS, label switching, trace plots                                                     |
+| `17_vocabulary_overlap.R`                             | overlap of the two vocabularies                                                                    |
 
 Running times: `03` and `04` fit four Gibbs samplers of 10,000 iterations for each of the 52 (fold, K) and 13 K tasks; they run in parallel and skip tasks whose output already exists in `fits/`.
 
